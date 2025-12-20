@@ -1,0 +1,91 @@
+
+/* Minimal, calm palette */
+:root{
+  --bg: #f7f5f2;           /* warm off-white background */
+  --surface: #ffffff;       /* panels/cards */
+  --text: #222;             /* main text */
+  --muted: #7a7a7a;         /* secondary text */
+  --accent: #111;           /* buttons/links (monochrome) */
+  --border: rgba(0,0,0,0.08);
+}
+
+
+#slide-1, #slide-2,#slide-3 {
+  width: 150; /* Set your desired width */
+  height: 350px; /* Set your desired height */
+  overflow: hidden; /* Ensures any cropped part is hidden */
+}
+
+
+html, body { height: 100%; }
+body{
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* spacing for fixed navbar */
+.pt-nav{ padding-top: 88px; }
+
+/* gallery strip */
+.gallery-img{
+  height: 160px;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* hero slab */
+.hero-slab{
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 3rem 2rem;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.06);
+}
+
+/* section spacing */
+.section-pad{ padding: 64px 0; }
+
+/* carousel image height (calm, not too tall) */
+.hero-img{
+  height: 420px;
+  object-fit: cover;
+}
+
+/* minimal caption */
+.caption-min{
+  background: rgba(255,255,255,0.85);
+  color: var(--text);
+  border-radius: 10px;
+  padding: .75rem 1rem;
+}
+
+/* cards */
+.card-min{
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+}
+.card-min .card-img-top{
+  height: 180px;
+  object-fit: cover;
+}
+.price{
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* quote slab */
+.quote-slab{
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+}
+
+/* footer */
+.footer{
+  background: var(--surface);
+}

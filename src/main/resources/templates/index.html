@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seaway • Cruise Booking</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <link rel="stylesheet" th:href="@{/assets/css/styles.css}">
+
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #ffffff; }
+    
+    /* Navbar Profile Circle */
+    .nav-profile-img {
+        width: 35px; height: 35px; background: #0a9396; color: white;
+        display: flex; align-items: center; justify-content: center;
+        border-radius: 50%; font-weight: bold; text-decoration: none;
+    }
+
+    /* Greeting Banner */
+    .welcome-banner { 
+        background: #f8fafb; 
+        border-radius: 15px; 
+        padding: 1.5rem; 
+        margin-top: 2rem;
+        border: 1px solid #eef2f3;
+    }
+
+    /* Carousel Optimization */
+    .custom-carousel-img {
+        height: 500px; /* Fixed height for a professional look */
+        object-fit: cover; /* Prevents stretching */
+        filter: brightness(85%); /* Ensures caption readability */
+    }
+    
+    .carousel-caption {
+        bottom: 10%;
+        text-align: left;
+        left: 5%;
+    }
+
+    .carousel-caption h3 {
+        font-weight: 700;
+        text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    }
+
+    /* Card Styling */
+    .card-img-top {
+        height: 200px;
+        object-fit: cover;
+    }
+    
+    .bg-soft-primary {
+        background-color: #e0f2f1;
+        color: #00695c;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg sticky-top navbar-light bg-white border-bottom">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
+        <img th:src="@{/assets/images/logo.png}" alt="Seaway Logo" width="50" height="50"/>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-target="#nav" data-bs-toggle="collapse">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#packages">Packages</a></li>
+          <li class="nav-item"><a class="nav-link" href="#quote">Quote</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+
+          <li class="nav-item ms-lg-2" th:if="${session.user == null}">
+            <a class="btn btn-primary px-4 rounded-pill" th:href="@{/login}">Login</a>
+          </li>
+
+          <li class="nav-item dropdown ms-lg-2" th:if="${session.user != null}">
+            <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" id="pDrop" data-bs-toggle="dropdown">
+              <div class="nav-profile-img shadow-sm">
+                <span th:text="${#strings.substring(session.user, 0, 1).toUpperCase()}">U</span>
+              </div>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end border-0 shadow p-2 mt-2">
+              <li><a class="dropdown-item rounded-2" th:href="@{/profile}"><i class="bi bi-person me-2"></i> Profile</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item rounded-2 text-danger" th:href="@{/logout}"><i class="bi bi-power me-2"></i> Logout</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section id="hero" class="container text-center">
+      <div th:if="${session.user != null}" class="welcome-banner">
+          <h2 class="h4 mb-1">Ahoy, <span class="text-primary" th:text="${session.user}">Explorer</span>! ⚓</h2>
+          <p class="text-muted small mb-0">Where would you like to sail today?</p>
+      </div>
+      <div th:if="${session.user == null}" style="height: 40px;"></div>
+  </section>
+
+  <section class="py-4">
+    <div class="container">
+      <div id="mainCarousel" class="carousel slide rounded-4 overflow-hidden shadow-sm" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active"></button>
+          <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+          <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"></button>
+        </div>
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img th:src="@{/assets/images/hero-1.jpg}" class="d-block w-100 custom-carousel-img" alt="Voyage 1">
+            <div class="carousel-caption d-none d-md-block">
+                <h3 class="display-6">Arabian Gulf Voyage</h3>
+                <p>Starting from ₹58,499</p>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img th:src="@{/assets/images/hero-2.jpg}" class="d-block w-100 custom-carousel-img" alt="Voyage 2">
+            <div class="carousel-caption d-none d-md-block">
+                <h3 class="display-6">Mediterranean Highlights</h3>
+                <p>Starting from ₹74,499</p>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img th:src="@{/assets/images/hero-3.jpg}" class="d-block w-100 custom-carousel-img" alt="Voyage 3">
+            <div class="carousel-caption d-none d-md-block">
+                <h3 class="display-6">Tropical Island Escape</h3>
+                <p>Starting from ₹49,999</p>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="packages" class="py-5">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between mb-4">
+        <h2 class="h4 fw-bold mb-0">Featured Packages</h2>
+        <a th:href="@{/cruises}" class="btn btn-link text-decoration-none fw-bold">View All <i class="bi bi-arrow-right"></i></a>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-4" th:each="cruise : ${cruises}">
+          <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+            <img th:src="${cruise.imageUrl != null ? cruise.imageUrl : '/assets/images/card-placeholder.jpg'}" class="card-img-top" th:alt="${cruise.name}">
+            <div class="card-body p-4">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h5 class="h6 fw-bold mb-0" th:text="${cruise.name}">Cruise Name</h5>
+                <span class="badge bg-soft-primary px-2 py-1" th:text="'₹' + ${cruise.price}">Price</span>
+              </div>
+              <p class="text-muted small mb-4" th:text="${cruise.duration} + ' Days • ' + ${cruise.category}">Details</p>
+              <div class="d-flex gap-2">
+                <a th:href="@{/reservations/book(cruiseId=${cruise.id})}" class="btn btn-primary w-100 rounded-pill">Book Now</a>
+                <a th:href="@{/cruises/{id}(id=${cruise.id})}" class="btn btn-light rounded-circle"><i class="bi bi-info-circle"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quote" class="py-5 bg-light">
+    <div class="container">
+      <div class="text-center py-4">
+        <p class="lead mb-2 italic">“The sea, once it casts its spell, holds one in its net of wonder forever.”</p>
+        <span class="text-muted small">— Jacques Cousteau</span>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact" class="footer py-5 border-top">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-4">
+          <h6 class="fw-semibold mb-3">Contact</h6>
+          <ul class="list-unstyled small text-muted">
+            <li><i class="bi bi-geo-alt me-2"></i> Seaway HQ, Ocean Drive, Hyderabad, TS</li>
+            <li><i class="bi bi-envelope me-2"></i> support@seaway.io</li>
+            <li><i class="bi bi-telephone me-2"></i> +91-98765-43210</li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h6 class="fw-semibold mb-3">Quick Links</h6>
+          <ul class="list-unstyled small">
+            <li><a th:href="@{/cruises}" class="text-decoration-none text-muted mb-1 d-block">Cruises</a></li>
+            <li><a th:href="@{/reservations}" class="text-decoration-none text-muted mb-1 d-block">Reservations</a></li>
+            <li><a th:href="@{/login}" class="text-decoration-none text-muted d-block">Login</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h6 class="fw-semibold mb-3">Feedback</h6>
+          <form th:action="@{/feedback}" method="post">
+            <input type="text" class="form-control form-control-sm mb-2" name="name" placeholder="Name">
+            <textarea class="form-control form-control-sm mb-2" name="message" placeholder="Message" rows="2"></textarea>
+            <button class="btn btn-dark btn-sm rounded-pill px-4" type="submit">Send</button>
+          </form>
+        </div>
+      </div>
+      <div class="pt-4 mt-4 d-flex justify-content-between align-items-center border-top">
+        <div class="small text-muted">© 2025 Seaway</div>
+        <div class="small text-muted">
+            <a href="#" class="text-decoration-none text-muted me-2">Privacy</a>
+            <a href="#" class="text-decoration-none text-muted">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

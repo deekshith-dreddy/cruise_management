@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seaway • Luxury Cruise Bookings</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+  <style>
+    :root {
+      --primary-ocean: #005f73;
+      --secondary-azure: #0a9396;
+      --accent-gold: #e9d8a6;
+      --deep-navy: #001219;
+      --soft-white: #f8f9fa;
+      --glass: rgba(255, 255, 255, 0.8);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--soft-white);
+      color: var(--deep-navy);
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar Glassmorphism */
+    .navbar {
+      background: var(--glass) !important;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+
+    /* Hero Section */
+    .hero-gradient {
+      background: linear-gradient(135deg, #005f73 0%, #001219 100%);
+      color: white;
+      padding: 160px 0 100px;
+      margin-bottom: -50px;
+    }
+
+    .btn-primary {
+      background-color: var(--secondary-azure);
+      border: none;
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-ocean);
+      transform: translateY(-2px);
+    }
+
+    /* Modern Cards */
+    .card-luxury {
+      border: none;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    .card-luxury:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .price-tag {
+      color: var(--primary-ocean);
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .carousel-item img {
+      height: 500px;
+      object-fit: cover;
+      border-radius: 25px;
+    }
+
+    /* Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease-out;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg fixed-top border-bottom">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center fw-bold" href="/">
+        <i class="bi bi-tsunami me-2 text-primary"></i> SEAWAY
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto gap-3 fw-semibold">
+          <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#packages">Packages</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item"><a class="btn btn-primary ms-lg-3" th:href="@{/login}">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section id="hero" class="hero-gradient text-center">
+    <div class="container">
+      <span class="badge rounded-pill bg-info mb-3 px-3 py-2 text-dark fw-bold">NEW SUMMER 2025</span>
+      <h1 class="display-3 fw-bold mb-3">Sail into Serenity</h1>
+      <p class="lead mb-5 opacity-75">Curated cruise experiences for the modern traveler.</p>
+      <div class="d-flex justify-content-center gap-3">
+        <a href="#packages" class="btn btn-primary btn-lg">Explore Voyages</a>
+        <a th:href="@{/reservations}" class="btn btn-outline-light btn-lg rounded-pill">Book Now</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container mb-5">
+    <div id="mainCarousel" class="carousel slide reveal shadow-lg" data-bs-ride="carousel">
+      <div class="carousel-inner rounded-4">
+        <div class="carousel-item active">
+          <img th:src="@{/assets/images/hero-1.jpg}" class="d-block w-100" alt="Arabian Gulf">
+          <div class="carousel-caption d-none d-md-block text-start bg-dark bg-opacity-25 rounded p-4">
+            <h2 class="fw-bold">Arabian Gulf Voyage</h2>
+            <p>Experience luxury amidst the desert stars.</p>
+          </div>
+        </div>
+        </div>
+    </div>
+  </section>
+
+  <section id="packages" class="section-pad py-5 bg-white">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <h2 class="display-5 fw-bold">Popular Destinations</h2>
+        <div class="mx-auto bg-primary mb-4" style="height: 4px; width: 60px;"></div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-4 reveal">
+          <div class="card card-luxury h-100">
+            <img th:src="@{/assets/images/card-1.jpg}" class="card-img-top" alt="Alaskan Wonders" style="height: 240px; object-fit: cover;">
+            <div class="card-body p-4">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <h5 class="fw-bold mb-0">Alaskan Wonders</h5>
+                <span class="price-tag">₹84,999</span>
+              </div>
+              <p class="text-muted small mb-4"><i class="bi bi-clock me-1"></i> 7 Days Voyage • <i class="bi bi-star-fill text-warning"></i> 4.9</p>
+              <div class="d-grid gap-2 d-flex">
+                <a th:href="@{/reservations/book?cruiseId=2001}" class="btn btn-primary flex-grow-1">Book Now</a>
+                <a th:href="@{/cruises/2001}" class="btn btn-outline-secondary rounded-pill"><i class="bi bi-info-circle"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+    </div>
+  </section>
+
+  <footer id="contact" class="bg-dark text-white pt-5 pb-3">
+    <div class="container">
+      <div class="row gy-5">
+        <div class="col-lg-4">
+            <h4 class="fw-bold mb-4">SEAWAY</h4>
+            <p class="text-secondary">Providing unparalleled maritime adventures since 2015.</p>
+            <div class="d-flex gap-3 fs-5">
+                <i class="bi bi-instagram"></i><i class="bi bi-facebook"></i><i class="bi bi-twitter-x"></i>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <h6 class="fw-bold text-uppercase mb-4">Quick Access</h6>
+            <ul class="list-unstyled text-secondary lh-lg">
+                <li><a th:href="@{/cruises}" class="text-decoration-none text-reset">Cruises</a></li>
+                <li><a th:href="@{/login}" class="text-decoration-none text-reset">Member Login</a></li>
+                <li><a href="#" class="text-decoration-none text-reset">Sustainability</a></li>
+            </ul>
+        </div>
+        <div class="col-lg-4">
+            <h6 class="fw-bold text-uppercase mb-4">Newsletter</h6>
+            <div class="input-group">
+                <input type="email" class="form-control bg-transparent text-white border-secondary" placeholder="Email Address">
+                <button class="btn btn-primary">Join</button>
+            </div>
+        </div>
+      </div>
+      <hr class="my-5 opacity-25">
+      <div class="text-center text-secondary small">© 2025 Seaway Luxury Cruises. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Scroll Reveal Animation
+    function reveal() {
+      var reveals = document.querySelectorAll(".reveal");
+      for (var i = 0; i < reveals.length; i++) {
+        var windowHeight = window.innerHeight;
+        var elementTop = reveals[i].getBoundingClientRect().top;
+        var elementVisible = 150;
+        if (elementTop < windowHeight - elementVisible) {
+          reveals[i].classList.add("active");
+        }
+      }
+    }
+    window.addEventListener("scroll", reveal);
+  </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Account</title>
+    <!-- Link to Bootstrap 5 CSS -->
+    <link href="cdn.jsdelivr.net" rel="stylesheet">
+    <style>
+        /* Specific styles to match the look of the image */
+        body {
+            /* Pink/Orange gradient background */
+            background: linear-gradient(90deg, #ffafbd 0%, #ffc3a0 100%);
+            min-height: 100vh;
+        }
+        /* Style for the dark left panel (used for visual branding) */
+        .left-panel {
+            background-color: #212529; /* Dark gray */
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+            /* Border radius for large screens */
+            border-radius: 8px 0 0 8px;
+        }
+        .form-card {
+            border-radius: 8px;
+            overflow: hidden;
+            max-width: 900px;
+            width: 100%;
+        }
+        /* Ensure the left panel image is responsive within its container */
+        .signup-visual {
+            max-width: 100%;
+            height: auto;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body class="d-flex align-items-center justify-content-center">
+
+    <!-- Main Card Container -->
+    <div class="card form-card shadow-lg mx-3">
+        <div class="row g-0">
+            <!-- Left Side (Visuals/Branding) -->
+            <div class="col-md-5">
+                <div class="left-panel">
+                    <h1 class="text-white mb-3 text-center" style="font-size: 2.5rem;">Sign Up</h1>
+                    <p class="text-muted text-center" style="font-size: 0.8rem;">Privacy Policy & Terms of Service</p>
+                    <!-- Placeholder for image: Use an actual image if you have one -->
+                    
+                    <img th:src="@{/assets/images/signup-visual.png}" class="signup-visual img-fluid d-none d-md-block" alt="Signup image">
+                </div>
+            </div>
+
+            <!-- Right Side (Form) -->
+            <div class="col-md-7">
+                <div class="card-body p-5">
+                    <h2 class="card-title mb-4">Create an Account</h2>
+                    
+                    <!-- Form action targets the Spring Controller endpoint -->
+                    <form th:action="@{/register}" method="post">
+                        <div th:if="${registrationError}" class="alert alert-danger rounded-3 mb-4">
+   							 <i class="bi bi-exclamation-circle me-2"></i>
+   							 <span th:text="${registrationError}"></span>
+						</div>
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Username</label>
+                            <input type="text" id="username" name="username" class="form-control" required placeholder="Enter username">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-control" required placeholder="Enter email">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" id="password" name="password" class="form-control" required placeholder="Enter password">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">Confirm Password</label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" required placeholder="Confirm password">
+                        </div>
+
+                        <!-- Role Selection Dropdown (matches Java Enum names) -->
+                        <div class="mb-4">
+                            <label for="role" class="form-label">Account Type</label>
+                            <select id="role" name="role" class="form-select" required>
+                                <option value="" disabled selected>Select your role</option>
+                                <option value="CUSTOMER">Customer</option>
+                                <option value="CRUISE_MANAGER">Cruise Manager</option>
+                                <option value="ADMIN">Admin</option>
+                            </select>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-primary w-100 py-2">Register</button>
+                    </form>
+
+                    <div class="mt-4 text-center">
+                        <p class="text-muted">Already have an account? <a th:href="@{/login}" class="text-decoration-none text-primary">Login here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="cdn.jsdelivr.net"></script>
+</body>
+</html>

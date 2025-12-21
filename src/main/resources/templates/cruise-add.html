@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Cruise Package | Ocean Cruise</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(to right, #e3f2fd, #f8fbff);
+        }
+        .add-card {
+            border-radius: 14px;
+        }
+        .header-banner {
+            background: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e");
+            background-size: cover;
+            background-position: center;
+            height: 220px;
+            border-radius: 14px;
+            position: relative;
+        }
+        .header-overlay {
+            background: rgba(0,0,0,0.55);
+            height: 100%;
+            border-radius: 14px;
+        }
+        label {
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="/cruise/list">
+            <img src="https://cdn-icons-png.flaticon.com/512/77/77521.png" width="32">
+            Ocean Cruise
+        </a>
+        <a href="/cruise/list" class="btn btn-outline-light btn-sm">
+            ← Back to Packages
+        </a>
+    </div>
+</nav>
+
+<div class="container my-5">
+
+    <!-- ===================== HEADER ===================== -->
+    <div class="header-banner mb-4">
+        <div class="header-overlay d-flex align-items-center justify-content-center text-white">
+            <div class="text-center">
+                <h2 class="fw-bold">Add Cruise Package</h2>
+                <p class="mb-0">Create a new cruise package</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== ADD FORM ===================== -->
+    <div class="card shadow add-card">
+        <div class="card-body p-4">
+
+            <form th:action="@{/cruise/save}" th:object="${cruisePackage}" method="post">
+
+                <div class="row g-4">
+
+                    <!-- Cruise Name -->
+                    <div class="col-md-6">
+                        <label>Cruise Name</label>
+                        <input type="text" class="form-control"
+                               th:field="*{cruiseName}" placeholder="Enter cruise name" required>
+                    </div>
+
+                    <!-- Destination -->
+                    <div class="col-md-6">
+                        <label>Destination</label>
+                        <input type="text" class="form-control"
+                               th:field="*{destination}" placeholder="Enter destination" required>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="col-md-6">
+                        <label>Price (₹)</label>
+                        <input type="number" class="form-control"
+                               th:field="*{price}" placeholder="Enter price" required>
+                    </div>
+
+                    <!-- Duration -->
+                    <div class="col-md-6">
+                        <label>Duration (Days)</label>
+                        <input type="number" class="form-control"
+                               th:field="*{duration}" placeholder="Enter duration" required>
+                    </div>
+
+                    <!-- Status -->
+                    <div class="col-md-6">
+                        <label>Status</label>
+                        <select class="form-select" th:field="*{status}">
+                            <option value="AVAILABLE">AVAILABLE</option>
+                            <option value="UNAVAILABLE">UNAVAILABLE</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- Buttons -->
+                <div class="d-flex justify-content-end gap-3 mt-4">
+                    <a href="/cruise/list" class="btn btn-outline-secondary">
+                        Cancel
+                    </a>
+                    <button type="submit" class="btn btn-success px-4">
+                        Save Cruise
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

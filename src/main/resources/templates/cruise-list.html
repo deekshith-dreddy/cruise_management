@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cruise Packages | Ocean Cruise</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body { background-color: #f4f7fb; }
+        .logo { width: 38px; height: 38px; }
+        .hero {
+            height: 320px;
+            background-image: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e");
+            background-size: cover;
+            background-position: center;
+            border-radius: 12px;
+        }
+        .hero-overlay {
+            background: rgba(0,0,0,0.55);
+            height: 100%;
+            border-radius: 12px;
+        }
+        .cruise-card img {
+            height: 180px;
+            object-fit: cover;
+        }
+        /* Card hover effect */
+        .cruise-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        .cruise-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" th:href="@{/}">
+            <img src="https://cdn-icons-png.flaticon.com/512/77/77521.png" class="logo" style="height: 30px;"> 
+            <span class="fw-bold">Sea Route</span>
+        </a>
+
+        <div class="ms-auto">
+            <a th:href="@{/cruise/list}" class="btn btn-light btn-sm me-2">Packages</a>
+            <th:block th:if="${session.role != null and #strings.toLowerCase(session.role) == 'admin'}">
+                <a th:href="@{/cruise/add}" class="btn btn-outline-light btn-sm">Add Cruise</a>
+            </th:block>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-4">
+    <div class="hero mb-5">
+        <div class="hero-overlay d-flex align-items-center justify-content-center">
+            <div class="text-center text-white">
+                <h2 class="fw-bold">Cruise Package Management</h2>
+                <p class="mb-0">View cruise details & availability</p>
+            </div>
+        </div>
+    </div>
+
+    <h4 class="fw-bold mb-4">Cruise Packages</h4>
+
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-4" th:each="cruise : ${cruises}">
+            <div class="card cruise-card shadow-sm h-100 position-relative">
+
+                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" class="card-img-top">
+
+                <div class="card-body">
+                    <h5 class="fw-bold" th:text="${cruise.cruiseName}"></h5>
+                    <p>📍 <span th:text="${cruise.destination}"></span></p>
+                    <p>Duration: <span th:text="${cruise.duration}"></span> Days</p>
+                    <p class="fw-bold text-primary">₹ <span th:text="${cruise.price}"></span></p>
+
+                    <span class="badge mb-3"
+                          th:text="${cruise.status}"
+                          th:classappend="${cruise.status.name() == 'AVAILABLE'} ? 'bg-success' : 'bg-danger'">
+                    </span>
+
+                    <div class="d-grid gap-2 mt-auto">
+                        <a th:href="@{/cruise/details/{id}(id=${cruise.cruiseId})}"
+                           class="btn btn-sm btn-outline-primary stretched-link">View Details</a>
+
+                        <a th:href="@{/cruise/book/{id}(id=${cruise.cruiseId})}" 
+                           class="btn btn-sm btn-primary" 
+                           style="position: relative; z-index: 2;">Book Now</a>
+
+                        <a th:if="${session.role != null and #strings.toLowerCase(session.role) == 'admin'}" 
+                           th:href="@{/cruise/edit/{id}(id=${cruise.cruiseId})}"
+                           class="btn btn-sm btn-outline-secondary"
+                           style="position: relative; z-index: 2;">Edit Package</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

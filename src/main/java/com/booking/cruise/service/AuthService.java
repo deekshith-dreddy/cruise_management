@@ -3,7 +3,7 @@ package com.booking.cruise.service;
 
 import com.booking.cruise.entity.Role;
 import com.booking.cruise.entity.User;
-import com.booking.cruise.respository.UserRepository;
+import com.booking.cruise.repository.UserRepository;
 import com.booking.cruise.dto.RegisterUserDto;
 import org.springframework.stereotype.Service;
 

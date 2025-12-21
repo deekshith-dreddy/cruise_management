@@ -1,4 +1,4 @@
-package com.booking.cruise.respository;
+package com.booking.cruise.repository;
 import com.booking.cruise.entity.*;
 import java.util.Optional;
 

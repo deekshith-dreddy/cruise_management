@@ -12,7 +12,7 @@ import com.booking.cruise.*;
 import com.booking.cruise.dto.LoginDto;
 import com.booking.cruise.dto.RegisterUserDto;
 import com.booking.cruise.entity.User;
-import com.booking.cruise.respository.UserRepository;
+import com.booking.cruise.repository.UserRepository;
 @Controller
 public class AuthController {
  
